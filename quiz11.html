@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة الرياح — كويز تفاعلي (Lecture 12)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+          },
+          colors: {
+            skydeep: '#0c2340',
+            skyaccent: '#0284c7',
+            breeze: '#e0f2fe',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    .glass-card {
+      backdrop-filter: blur(10px);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(148, 163, 184, 0.15);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(2, 132, 199, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(2, 132, 199, 0.75);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-sky-50 to-cyan-100/60 dark:from-slate-950 dark:via-slate-900 dark:to-sky-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+  <!-- Top Meteorological Header -->
+  <header class="sticky top-0 z-30 border-b border-sky-200/70 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 glass-card shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-600 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-sky-500/20">
+          <!-- Wind SVG Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight">
+            بنك أسئلة الرياح — كويز تفاعلي
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Lecture 12: Winds Continued • ١٠٠ اختيار من متعدد + ١٠٠ صح وخطأ
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2">
+        <button id="toggleInstantBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 bg-sky-600 text-white border-sky-600 hover:bg-sky-700">
+          <span>التصحيح الفوري: مفعّل</span>
+        </button>
+        <button id="summaryModalBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          تقرير النتيجة
+        </button>
+        <button id="exportBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          تصدير التقدم
+        </button>
+        <button id="resetBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition">
+          إعادة ضبط
+        </button>
+        <button id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" class="p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Banner (replaces alert/confirm) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-xl border text-sm font-bold text-center transition-all"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Note about PDF Answer Key Legibility -->
+    <div class="rounded-2xl border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/90 dark:bg-amber-950/40 p-4 text-xs sm:text-sm text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-2.5">
+        <span class="text-lg leading-none mt-0.5">⚠️</span>
+        <div>
+          <span class="font-extrabold">ملاحظة حول نموذج الإجابات في PDF:</span>
+          جدول الإجابات السريع في الصفحة ١١ من الملف المرفق يحتوي على خلايا غير واضحة أو مطموسة جزئياً. تم اعتماد الإجابة العلمية الدقيقة من محاضرة الرياح (Lecture 12) لكل سؤال، مع تمييز الحالات غير الموثقة في جدول PDF بشارة <span class="font-bold underline">«تحقق من المحاضرة»</span>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Dashboard -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">إجمالي المحلول</div>
+        <div id="statAnswered" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400 mt-1">0 / 200</div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الإجابات الصحيحة</div>
+        <div id="statCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الأخطاء (للمراجعة)</div>
+        <div id="statWrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0</div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">الأسئلة المعلّمة ⭐</div>
+        <div id="statFlagged" class="text-2xl font-extrabold text-amber-500 mt-1">0</div>
+      </div>
+    </section>
+
+    <!-- Mode & View Selector Controls -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Section / Mode Selector -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="أقسام الاختبار">
+          <button data-section="mcq" class="section-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border">
+            القسم الأول: اختيار من متعدد (100)
+          </button>
+          <button data-section="tf" class="section-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border">
+            القسم الثاني: صح وخطأ (100)
+          </button>
+          <button data-section="review" class="section-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border">
+            مراجعة الأخطاء فقط
+          </button>
+          <button data-section="quick20" class="section-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border">
+            اختبار سريع عشوائي (20)
+          </button>
+        </div>
+
+        <!-- Display Mode Switch -->
+        <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start lg:self-auto">
+          <button id="viewFocusBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+            وضع سؤال بسؤال
+          </button>
+          <button id="viewAllBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition">
+            وضع عرض الكل
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar (shown in All Questions mode or helpful for navigation) -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+        <div class="relative flex-1">
+          <input id="searchInput" type="search" placeholder="ابحث في نص الأسئلة أو المصطلحات (مثل: كوريوليس، PGF، Anemometer)..."
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div id="filterGroup" class="flex flex-wrap gap-1.5">
+          <button data-filter="all" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold border transition">الكل</button>
+          <button data-filter="unanswered" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold border transition">غير محلول</button>
+          <button data-filter="correct" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold border transition">صحيح</button>
+          <button data-filter="wrong" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold border transition">خطأ</button>
+          <button data-filter="flagged" class="filter-btn px-3 py-2 rounded-xl text-xs font-bold border transition">معلّم ⭐</button>
+        </div>
+        <button id="reshuffleQuickBtn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white hover:bg-cyan-700 transition">
+          توليد اختبار 20 جديد
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Content Grid: Focus/All Questions + Question Grid Drawer -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Questions Container -->
+      <div class="lg:col-span-9 space-y-4">
+        <!-- Progress bar for current set -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
+            <span id="setTitle">القسم الأول: اختيار من متعدد</span>
+            <span id="setProgressText" class="text-sky-600 dark:text-sky-400">0 / 100</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="setProgressBar" class="h-full bg-gradient-to-l from-sky-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="questionsArea" class="space-y-4"></div>
+
+        <!-- Focus Mode Bottom Navigation -->
+        <div id="focusNav" class="flex items-center justify-between gap-3 pt-2">
+          <button id="prevBtn" type="button" class="px-5 py-3 rounded-xl font-bold text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition disabled:opacity-40">
+            → السؤال السابق
+          </button>
+          <span id="focusCounter" class="text-sm font-bold text-slate-600 dark:text-slate-400">1 من 100</span>
+          <button id="nextBtn" type="button" class="px-5 py-3 rounded-xl font-bold text-sm bg-sky-600 text-white hover:bg-sky-700 transition disabled:opacity-40">
+            السؤال التالي ←
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Jump Grid / Navigator -->
+      <aside class="lg:col-span-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm lg:sticky lg:top-24">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold">التنقل السريع بين الأسئلة</h2>
+          <span id="gridCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 font-bold">0</span>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></i> صحيح</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></i> خطأ</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></i> محلول</span>
+          <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></i> معلّم</span>
+        </div>
+        <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[420px] overflow-y-auto p-1"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Score Summary Modal -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold">ملخص الأداء والنتيجة</h3>
+        <button id="closeSummaryBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <div id="summaryContent" class="space-y-4"></div>
+      <div class="flex flex-wrap gap-2 justify-end pt-2">
+        <button id="reviewWrongFromModalBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition">
+          مراجعة الأخطاء فقط
+        </button>
+        <button id="closeSummaryBtn2" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">تصدير التقدم (JSON)</h3>
+        <button id="closeExportBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <textarea id="exportTextarea" readonly rows="10" class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-xs font-mono"></textarea>
+      <div class="flex gap-2 justify-end">
+        <button id="copyExportBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-sky-600 text-white hover:bg-sky-700 transition">نسخ النص</button>
+        <button id="closeExportBtn2" type="button" class="px-4 py-2 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * بنك أسئلة الرياح - Lecture 12: Winds Continued
+     * All 100 MCQ + 100 True/False questions embedded with scientific answers
+     * and verified vs. unverified PDF key flags.
+     */
+    const MCQ_QUESTIONS = [
+      { id: 1, q: "تمثل الرياح محاولة الطبيعة لموازنة الفروق في:", opts: { أ: "الحرارة", ب: "الرطوبة", ج: "قيم الضغط الجوي", د: "الكثافة" }, ans: "ج", verified: true, exp: "تنشأ الرياح لموازنة الفروق الأفقية في قيم الضغط الجوي (HPD)." },
+      { id: 2, q: "المصدر الأساسي للطاقة التي تنتج عنها الرياح هو:", opts: { أ: "دوران الأرض", ب: "الإشعاع الشمسي", ج: "الجاذبية", د: "المد والجزر" }, ans: "ب", verified: true, exp: "الإشعاع الشمسي يسبب التسخين غير المتكافئ لسطح الأرض." },
+      { id: 3, q: "تتولد الاختلافات في قيم الضغط الجوي بفعل:", opts: { أ: "التسخين غير المتكافئ لسطح الأرض", ب: "ثبات درجة الحرارة", ج: "انعدام الاحتكاك", د: "الضغط الهيدروستاتيكي" }, ans: "أ", verified: true, exp: "اختلاف التسخين يولّد فروقاً حرارية ثم فروقاً في الضغط." },
+      { id: 4, q: "تتحرك الرياح نتيجة الاختلافات ...... في قيم ضغط الهواء:", opts: { أ: "الرأسية", ب: "الأفقية", ج: "الموسمية", د: "المدارية" }, ans: "ب", verified: true, exp: "الفروق الأفقية في الضغط (HPD) هي المحرك الأساسي للرياح." },
+      { id: 5, q: "يتدفق الهواء من مناطق الضغط ...... إلى مناطق الضغط ........", opts: { أ: "المنخفض / العالي", ب: "العالي / المنخفض", ج: "المتساوي / العالي", د: "المنخفض / المتساوي" }, ans: "ب", verified: true, exp: "تتجه قوة تدرج الضغط (PGF) من الضغط المرتفع إلى المنخفض." },
+      { id: 6, q: "إذا لم تدر الأرض ولم يكن هناك احتكاك، تتحرك الرياح في:", opts: { أ: "مسار حلزوني", ب: "خط مستقيم من العالي للمنخفض", ج: "دوائر مغلقة", د: "عكس تدرج الضغط" }, ans: "ب", verified: true, exp: "بغياب كوريوليس والاحتكاك تتبع الرياح PGF مباشرة في خط مستقيم." },
+      { id: 7, q: "أي مما يلي ليس من القوى الأربع الأساسية المؤثرة على الرياح في المحاضرة؟", opts: { أ: "قوة تدرج الضغط", ب: "قوة الانحراف", ج: "الطفو المغناطيسي", د: "الاحتكاك" }, ans: "ج", verified: true, exp: "الطفو المغناطيسي ليس من القوى الجوية المؤثرة على الرياح." },
+      { id: 8, q: "يشير اختصار HPD إلى:", opts: { أ: "High Pressure Density", ب: "Horizontal Pressure Differences", ج: "Height Pressure Data", د: "Hydrostatic Pressure Drop" }, ans: "ب", verified: true, exp: "HPD = Horizontal Pressure Differences." },
+      { id: 9, q: "في مثال نسيم البحر نهاراً، يكون السطح ...... فوق اليابس و ...... فوق الماء:", opts: { أ: "بارداً / دافئاً", ب: "دافئاً / بارداً", ج: "متساوياً / بارداً", د: "مرتفعاً / منخفضاً" }, ans: "ب", verified: true, exp: "يسخن اليابس أسرع من الماء نهاراً فيكون أدفأ." },
+      { id: 10, q: "تكون قوة تدرج الضغط (PGF) أقوى عندما تكون خطوط تساوي الضغط:", opts: { أ: "متباعدة جداً", ب: "قريبة من بعضها", ج: "أفقية فقط", د: "متقاطعة" }, ans: "ب", verified: true, exp: "تقارب خطوط تساوي الضغط (Isobars) يعني تدرجاً حاداً وقوة أكبر." },
+      { id: 11, q: "تغيّر الضغط (ΔP) نفسه عبر مسافة صغيرة يعطي PGF:", opts: { أ: "صغيرة", ب: "كبيرة", ج: "معدومة", د: "متغيرة" }, ans: "ب", verified: true, exp: "كلما قصرت المسافة لنفس فرق الضغط زادت PGF." },
+      { id: 12, q: "تغيّر الضغط (ΔP) نفسه عبر مسافة كبيرة يعطي PGF:", opts: { أ: "كبيرة", ب: "صغيرة", ج: "أسرع", د: "عمودية" }, ans: "أ", verified: false, exp: "علمياً ΔP عبر مسافة كبيرة يعطي PGF صغيرة (تحقق من نموذج PDF غير الواضح)." },
+      { id: 13, q: "اتجاه قوة تدرج الضغط (PGF) يكون بالنسبة لخطوط تساوي الضغط:", opts: { أ: "موازياً", ب: "بزاوية قائمة (٩٠°)", ج: "بزاوية ٤٥°", د: "عشوائياً" }, ans: "ب", verified: true, exp: "تكون PGF عمودية (بزاوية قائمة) على خطوط تساوي الضغط." },
+      { id: 14, q: "الوظيفة الأساسية لقوة تدرج الضغط هي:", opts: { أ: "إيقاف الرياح", ب: "جعل الرياح تبدأ بالحركة", ج: "زيادة الرطوبة", د: "عكس اتجاه الدوران" }, ans: "ب", verified: true, exp: "PGF هي القوة التي تحرك الهواء من السكون." },
+      { id: 15, q: "في تشبيه الكرة على المنحدر، كلما زاد انحدار المنحدر:", opts: { أ: "قلت سرعة الكرة", ب: "زادت سرعة الكرة", ج: "توقفت الكرة", د: "لم يتغير شيء" }, ans: "ب", verified: true, exp: "زيادة الانحدار تناظر زيادة تدرج الضغط وسرعة الرياح." },
+      { id: 16, q: "بالنسبة لتل مخروطي، تشير قوة تدرج الضغط إلى:", opts: { أ: "اتجاه واحد فقط", ب: "جميع الاتجاهات", ج: "الشمال فقط", د: "الشرق فقط" }, ans: "ب", verified: true, exp: "تتجه PGF للخارج في جميع الاتجاهات حول قمة مخروطية." },
+      { id: 17, q: "القوتان الإضافيتان اللتان تغيران سرعة واتجاه الرياح الواقعية عن PGF هما:", opts: { أ: "الجاذبية والطفو", ب: "كوريوليس والاحتكاك", ج: "الطرد المركزي والجاذبية", د: "الإشعاع والاحتكاك" }, ans: "ب", verified: true, exp: "كوريوليس والاحتكاك تعدّلان حركة الرياح." },
+      { id: 18, q: "تنتج قوة الانحراف (Coriolis Force) عن:", opts: { أ: "الاحتكاك السطحي", ب: "دوران الأرض حول نفسها", ج: "الفروق الحرارية", د: "الجبال" }, ans: "ب", verified: true, exp: "تأثير كوريوليس ناتج عن دوران الأرض." },
+      { id: 19, q: "تسبب قوة كوريوليس انحراف الرياح إلى ...... في نصف الكرة الشمالي:", opts: { أ: "اليسار", ب: "اليمين", ج: "الأعلى", د: "الأسفل" }, ans: "ب", verified: true, exp: "في النصف الشمالي تنحرف الرياح إلى يمين اتجاه حركتها." },
+      { id: 20, q: "تسبب قوة كوريوليس انحراف الرياح إلى ...... في نصف الكرة الجنوبي:", opts: { أ: "اليمين", ب: "اليسار", ج: "الشرق", د: "الغرب" }, ans: "ب", verified: true, exp: "في النصف الجنوبي تنحرف الرياح إلى يسار اتجاه حركتها." },
+      { id: 21, q: "في تجربة الصاروخ على أرض تدور ١٥° كل ساعة، ينحرف المسار الظاهري نحو:", opts: { أ: "اليسار", ب: "اليمين", ج: "خط الاستواء مباشرة", د: "القطب" }, ans: "ب", verified: true, exp: "في النصف الشمالي ينحرف المسار الظاهري إلى اليمين." },
+      { id: 22, q: "تؤثر قوة كوريوليس على:", opts: { أ: "سرعة الرياح فقط", ب: "اتجاه الرياح فقط", ج: "السرعة والاتجاه معاً", د: "الضغط فقط" }, ans: "ب", verified: true, exp: "كوريوليس تغيّر الاتجاه فقط ولا تغيّر مقدار السرعة." },
+      { id: 23, q: "كلما زادت سرعة الرياح، فإن قوة كوريوليس:", opts: { أ: "تقل", ب: "تزداد", ج: "تنعدم", د: "تبقى ثابتة" }, ans: "ب", verified: true, exp: "تتناسب قوة كوريوليس طردياً مع سرعة الرياح." },
+      { id: 24, q: "تكون قوة كوريوليس أقوى ما يمكن عند ...... وغير موجودة عند .........:", opts: { أ: "خط الاستواء / الأقطاب", ب: "الأقطاب / خط الاستواء", ج: "المدارات / السطح", د: "البحار / الجبال" }, ans: "ب", verified: true, exp: "تبلغ ذروتها عند القطبين وتنعدم عند خط الاستواء." },
+      { id: 25, q: "تعتمد قوة كوريوليس على سرعة الرياح وعلى:", opts: { أ: "الارتفاع فقط", ب: "خطوط العرض", ج: "نوع التربة", د: "الغيوم" }, ans: "ب", verified: true, exp: "تعتمد على دالة جيب خط العرض (sin φ)." },
+      { id: 26, q: "في رياح الطبقات العليا (Geostrophic Flow)، يكون دور الاحتكاك:", opts: { أ: "كبيراً جداً", ب: "لا يوجد له دور", ج: "عكس الجاذبية", د: "يساوي PGF" }, ans: "ب", verified: true, exp: "الاحتكاك مهمل في الطبقات العليا." },
+      { id: 27, q: "تتوازن الرياح الجيوستروفيكية عندما تؤثر قوتان فقط هما:", opts: { أ: "PGF والاحتكاك", ب: "PGF وكوريوليس", ج: "كوريوليس والاحتكاك", د: "الجاذبية والاحتكاك" }, ans: "ب", verified: true, exp: "توازن بين PGF وقوة كوريوليس." },
+      { id: 28, q: "في التدفق الجيوستروفيكي، تكون حركة الهواء متوازنة عندما تعمل PGF في الاتجاه ...... لكوريوليس:", opts: { أ: "نفسه", ب: "المعاكس", ج: "العمودي", د: "المائل" }, ans: "ب", verified: true, exp: "تتعاكس القوتان وتتعادلان مقداراً." },
+      { id: 29, q: "في التدفق الجيوستروفيكي، تتحرك الرياح:", opts: { أ: "عمودياً على خطوط تساوي الضغط", ب: "موازية لخطوط تساوي الضغط في مسار مستقيم", ج: "نحو مركز المنخفض", د: "للأسفل" }, ans: "ب", verified: true, exp: "تتحرك الرياح الجيوستروفيكية بموازاة خطوط الارتفاع/الضغط." },
+      { id: 30, q: "الرياح المتدرجة (Gradient Wind) هي رياح تتبع مسارات:", opts: { أ: "مستقيمة فقط", ب: "منحنية حول خلايا الضغط العالي والمنخفض", ج: "رأسية", د: "ثابتة السرعة" }, ans: "ب", verified: true, exp: "تأخذ في الحسبان انحناء المسار حول H و L." },
+      { id: 31, q: "في نصف الكرة الشمالي، يكون الدوران حول المرتفعات (High):", opts: { أ: "عكس عقارب الساعة", ب: "مع عقارب الساعة", ج: "متقارباً للداخل", د: "خطياً" }, ans: "ب", verified: true, exp: "دوران مضاد للأعاصير (مع عقارب الساعة) في الشمال." },
+      { id: 32, q: "في نصف الكرة الشمالي، يكون الدوران حول المنخفضات (Low):", opts: { أ: "مع عقارب الساعة", ب: "عكس عقارب الساعة", ج: "متباعداً للخارج", د: "ساكناً" }, ans: "ب", verified: true, exp: "دوران إعصاري (عكس عقارب الساعة) في الشمال." },
+      { id: 33, q: "في خرائط الطبقات العليا (Upper Air Charts)، تمثل الخطوط:", opts: { أ: "خطوط تساوي الضغط بالمليبار", ب: "أمتار فوق مستوى سطح البحر", ج: "درجات الحرارة", د: "سرعة الرياح" }, ans: "ب", verified: true, exp: "خطوط كونتور لارتفاع مستوى ضغط ثابت (مثل 500 mb)." },
+      { id: 34, q: "يطلق على القوس المرتفع في خرائط الطبقات العليا اسم:", opts: { أ: "Trough", ب: "Ridge", ج: "Isobar", د: "Front" }, ans: "ب", verified: true, exp: "Ridge هو القوس المرتفع (مرتفع علوي)." },
+      { id: 35, q: "يطلق على الانخفاض الطولي في خرائط الطبقات العليا اسم:", opts: { أ: "Ridge", ب: "Trough", ج: "Anticyclone", د: "Calm" }, ans: "ب", verified: true, exp: "Trough هو الانخفاض الطولي (أخدود علوي)." },
+      { id: 36, q: "تؤثر قوة الاحتكاك على الرياح ضمن ارتفاع تقريبي قدره:", opts: { أ: "١٠ كم", ب: "١.٥ كم من السطح", ج: "٥ كم", د: "٥٠٠ متر فقط" }, ans: "ب", verified: true, exp: "طبقة الاحتكاك تمتد لنحو ١.٥ كم فوق السطح." },
+      { id: 37, q: "اتجاه قوة الاحتكاك يكون دائماً:", opts: { أ: "في اتجاه الحركة", ب: "معاكساً لاتجاه الحركة", ج: "نحو القطبين", د: "عمودياً على السطح" }, ans: "ب", verified: true, exp: "الاحتكاك يقاوم الحركة دائماً." },
+      { id: 38, q: "يؤثر الاحتكاك على الهواء عند السطح ...... من الهواء في الطبقات العليا:", opts: { أ: "أقل", ب: "أكثر", ج: "بالتساوي", د: "لا يؤثر" }, ans: "ب", verified: true, exp: "الاحتكاك أقصى عند السطح ويتلاشى بالارتفاع." },
+      { id: 39, q: "إضافة الاحتكاك إلى التدفق الجيوستروفيكي تؤدي إلى:", opts: { أ: "تسريع الهواء", ب: "إبطاء حركة الهواء", ج: "إلغاء PGF", د: "عكس خطوط العرض" }, ans: "ب", verified: true, exp: "يبطئ الاحتكاك سرعة الرياح." },
+      { id: 40, q: "عندما يبطئ الاحتكاك الرياح، فإن قوة كوريوليس:", opts: { أ: "تزداد", ب: "تضعف", ج: "تبقى ثابتة", د: "تصبح عمودية" }, ans: "ب", verified: true, exp: "ضعف السرعة يؤدي إلى ضعف قوة كوريوليس." },
+      { id: 41, q: "تجعل قوة الاحتكاك الرياح تميل نحو:", opts: { أ: "الضغط العالي", ب: "اتجاه قوة تدرج الضغط (الضغط المنخفض)", ج: "الأعلى", د: "الشرق" }, ans: "ب", verified: true, exp: "تغلب PGF نسبياً يجعل الهواء يعبر نحو المنخفض." },
+      { id: 42, q: "في طبقة الاحتكاك بنصف الكرة الشمالي، يكون التدفق حول الضغط المرتفع (High):", opts: { أ: "متقارباً وعكس عقارب الساعة", ب: "متباعداً ومع عقارب الساعة", ج: "متقارباً ومع عقارب الساعة", د: "موازياً للخطوط" }, ans: "ب", verified: true, exp: "تباعد للخارج مع عقارب الساعة." },
+      { id: 43, q: "في طبقة الاحتكاك بنصف الكرة الشمالي، يكون التدفق حول الضغط المنخفض (Low):", opts: { أ: "متباعداً ومع عقارب الساعة", ب: "متقارباً وعكس عقارب الساعة", ج: "متباعداً وعكس عقارب الساعة", د: "مستقيماً" }, ans: "ب", verified: true, exp: "تقارب للداخل عكس عقارب الساعة." },
+      { id: 44, q: "على خرائط السطح (Surface Charts)، تميل الرياح إلى:", opts: { أ: "الجريان بموازاة خطوط الضغط فقط", ب: "عبور خطوط تساوي الضغط", ج: "التوقف عند الخطوط", د: "الدوران عكس PGF" }, ans: "ب", verified: true, exp: "تعبر الرياح السطحية خطوط الضغط بزاوية نحو المنخفض." },
+      { id: 45, q: "صافي تدفق الهواء إلى داخل منطقة يسمى:", opts: { أ: "تباعداً (Divergence)", ب: "تقارباً (Convergence)", ج: "هبوطاً", د: "احتكاكاً" }, ans: "ب", verified: true, exp: "Convergence = تدفق للداخل." },
+      { id: 46, q: "صافي تدفق الهواء خارج منطقة يسمى:", opts: { أ: "تقارباً", ب: "تباعداً (Divergence)", ج: "توازناً", د: "تكاثفاً" }, ans: "ب", verified: true, exp: "Divergence = تدفق للخارج." },
+      { id: 47, q: "عند مركز منخفض سطحي (L) يحدث عادة ...... سطحياً و........ في الطبقات العليا:", opts: { أ: "تباعد / تقارب", ب: "تقارب / تباعد", ج: "هبوط / صعود", د: "سكون / تباعد" }, ans: "ب", verified: true, exp: "تقارب سطحي يرافقه صعود وتباعد علوي." },
+      { id: 48, q: "عند مركز مرتفع سطحي (H) يحدث عادةً ....... سطحياً و....... في الطبقات العليا:", opts: { أ: "تقارب / تباعد", ب: "تباعد / تقارب", ج: "صعود / هبوط", د: "تقارب / هبوط" }, ans: "ب", verified: true, exp: "تباعد سطحي يرافقه هبوط وتقارب علوي." },
+      { id: 49, q: "عندما ينتقل الهواء من المحيط الأملس إلى الأرض الخشنة، فإنه:", opts: { أ: "يتسارع", ب: "يتباطأ ويحدث تقارب", ج: "يرتفع دون احتكاك", د: "يتباعد" }, ans: "ب", verified: true, exp: "زيادة الاحتكاك تبطئ الهواء فتتراكم الكتل الهوائية." },
+      { id: 50, q: "عندما ينتقل الهواء من الأرض إلى المحيط، يظهر عادة:", opts: { أ: "تقارباً وتصاعداً", ب: "تباعداً وهبوطاً", ج: "أعاصير", د: "انعداماً للرياح" }, ans: "ب", verified: true, exp: "انخفاض الاحتكاك يسرّع الهواء فيحدث تباعد وهبوط." },
+      { id: 51, q: "عند مرور الهواء فوق الجبال، يتم ضغطه عمودياً مما يسبب:", opts: { أ: "تقارباً في الطبقات العليا", ب: "تباعداً في الطبقات العليا", ج: "سكوناً مطلقاً", د: "انخفاضاً في كوريوليس" }, ans: "ب", verified: false, exp: "راجع المحاضرة حول تأثير الجبال على التباعد والتقارب (غير واضح في PDF)." },
+      { id: 52, q: "بعد عبور الهواء للجبال إلى الجانب الخلفي (Lee side)، يحدث تمدد رأسي يسبب:", opts: { أ: "تباعداً أفقياً", ب: "تقارباً أفقياً", ج: "انعكاساً للمدار", د: "تجمداً" }, ans: "ب", verified: false, exp: "تحقق من شريحة Factors that Promote Vertical Airflow في المحاضرة." },
+      { id: 53, q: "الرياح السائدة (Prevailing Winds) هي:", opts: { أ: "أسرع رياح في العالم", ب: "اتجاه الرياح الأكثر مشاهدة خلال فترة زمنية محددة", ج: "رياح الطبقات العليا فقط", د: "رياح محلية ليلية" }, ans: "ب", verified: true, exp: "الاتجاه الأكثر تكراراً خلال فترة زمنية." },
+      { id: 54, q: "تفيد دراسة الرياح السائدة في:", opts: { أ: "تخطيط المدن (مثل مواقع المكبات)", ب: "قياس الزلازل", ج: "تحديد الكسوف", د: "حساب المد" }, ans: "أ", verified: true, exp: "تُستخدم في التخطيط العمراني والبيئي." },
+      { id: 55, q: "وردة الرياح (Wind Rose) هي رسم بياني يمثل:", opts: { أ: "درجة الحرارة السنوية", ب: "النسبة المئوية للوقت الذي تهب فيه الرياح من اتجاهات مختلفة", ج: "ضغط السطح", د: "كمية الأمطار" }, ans: "ب", verified: true, exp: "توضح تكرار اتجاهات الرياح بنسب مئوية." },
+      { id: 56, q: "الجهاز الذي يقيس اتجاه الرياح هو:", opts: { أ: "Anemometer", ب: "Wind Vane", ج: "Wind Profiler", د: "Barometer" }, ans: "ب", verified: true, exp: "Wind Vane (دوارة الرياح) تقيس الاتجاه." },
+      { id: 57, q: "الجهاز الذي يقيس سرعة الرياح هو:", opts: { أ: "Wind Vane", ب: "Anemometer", ج: "Hygrometer", د: "Wind Rose" }, ans: "ب", verified: true, exp: "Anemometer يقيس سرعة الرياح." },
+      { id: 58, q: "الجهاز الذي يقيس سرعة واتجاه الرياح معاً هو:", opts: { أ: "Aerovane", ب: "Wind Vane", ج: "Thermograph", د: "Rain Gauge" }, ans: "أ", verified: true, exp: "Aerovane يجمع بين قياس السرعة والاتجاه." },
+      { id: 59, q: "الجهاز الذي يحدد الملف الرأسي لسرعة واتجاه الرياح على عدة مستويات هو:", opts: { أ: "Anemometer", ب: "Wind Profiler", ج: "Wind Vane", د: "Compass" }, ans: "ب", verified: true, exp: "Wind Profiler يرصد الرياح رأسياً عبر طبقات متعددة." },
+      { id: 60, q: "في خريطة الرياح المتدرجة، يكون التدفق حول الضغط المرتفع في نصف الكرة الشمالي:", opts: { أ: "Cyclonic", ب: "Anticyclonic", ج: "Geostrophic", د: "Convergent" }, ans: "ب", verified: true, exp: "دوران مضاد للأعاصير (Anticyclonic)." },
+      { id: 61, q: "في خريطة الرياح المتدرجة، يكون التدفق حول الضغط المنخفض في نصف الكرة الشمالي:", opts: { أ: "Anticyclonic", ب: "Cyclonic", ج: "Divergent", د: "Static" }, ans: "ب", verified: true, exp: "دوران إعصاري (Cyclonic)." },
+      { id: 62, q: "إذا زادت المسافة بين خطوط تساوي الضغط مع بقاء فرق الضغط ثابتاً، فإن سرعة الرياح:", opts: { أ: "تزداد", ب: "تقل", ج: "تتضاعف", د: "تنعكس" }, ans: "ب", verified: true, exp: "تباعد الخطوط يضعف PGF فتقل سرعة الرياح." },
+      { id: 63, q: "في شريحة المقارنة (ISOBARS & GF)، عندما تكون الخطوط ١٠٢٠ إلى ١٠٠٤ متباعدة تكون الرياح:", opts: { أ: "سريعة", ب: "بطيئة", ج: "عاصفة", د: "متعامدة" }, ans: "ب", verified: true, exp: "تدرج ضغط ضعيف يؤدي إلى رياح بطيئة." },
+      { id: 64, q: "في شريحة المقارنة (ISOBARS & GF)، عندما تكون الخطوط ١٠٢٠ إلى ٩٩٢ متقاربة تكون الرياح:", opts: { أ: "بطيئة", ب: "سريعة", ج: "معدومة", د: "ساكنة" }, ans: "ب", verified: true, exp: "تقارب الخطوط يرفع سرعة الرياح." },
+      { id: 65, q: "في نص المحاضرة، تتجه PGF في خرائط الطبقات العليا من مناطق:", opts: { أ: "الضغط المنخفض إلى العالي", ب: "الضغط العالي إلى المنخفض", ج: "القطب إلى الاستواء", د: "الشرق إلى الغرب" }, ans: "ب", verified: true, exp: "دائماً من الضغط الأعلى إلى الأقل." },
+      { id: 66, q: "أي من التالي يصف حركة الرياح السطحية مقارنة بـ PGF وحدها؟", opts: { أ: "مطابقة تماماً", ب: "تختلف في السرعة والاتجاه", ج: "أبطأ دائماً بمقدار صفر", د: "لا تتأثر بالاحتكاك" }, ans: "ب", verified: true, exp: "تعدل كوريوليس والاحتكاك كلاً من السرعة والاتجاه." },
+      { id: 67, q: "في نصف الكرة الجنوبي، تؤدي إضافة الاحتكاك إلى ميل الرياح نحو:", opts: { أ: "الضغط العالي", ب: "الضغط المنخفض (PGF)", ج: "القطب الجنوبي", د: "الأعلى" }, ans: "ب", verified: true, exp: "في كلا نصفي الكرة يميل الهواء نحو المنخفض عند إضافة الاحتكاك." },
+      { id: 68, q: "عند مقارنة نصفي الكرة الشمالي والجنوبي في طبقة الاحتكاك، تكون اتجاهات الرياح:", opts: { أ: "متطابقة", ب: "متعاكسة", ج: "ثابتة شمالاً", د: "عمودية" }, ans: "ب", verified: true, exp: "انعكاس اتجاه كوريوليس يجعل الدوران متعاكساً." },
+      { id: 69, q: "في جدول سرعات الرياح (Wind Speed)، تمثل الدائرة المزدوجة حالة:", opts: { أ: "عاصفة", ب: "سكون (Calm)", ج: "٥٠ عقدة", د: "إعصار" }, ans: "ب", verified: true, exp: "الرمز المزدوج يدل على Calm." },
+      { id: 70, q: "في شريحة «منخفض جوي في نصفي الكرة»، تُعرض صور للمنخفض في:", opts: { أ: "القطب الشمالي فقط", ب: "النصف الشمالي والنصف الجنوبي", ج: "خط الاستواء", د: "المحيط الهندي فقط" }, ans: "ب", verified: true, exp: "مقارنة بين نصفي الكرة." },
+      { id: 71, q: "أي قوة تبدأ حركة الهواء من السكون؟", opts: { أ: "كوريوليس", ب: "الاحتكاك", ج: "تدرج الضغط (PGF)", د: "الطرد المركزي" }, ans: "ج", verified: true, exp: "PGF هي القوة المبتدئة للحركة." },
+      { id: 72, q: "أي قوة لا تغيّر سرعة الهواء مطلقاً؟", opts: { أ: "الاحتكاك", ب: "تدرج الضغط", ج: "كوريوليس", د: "الجاذبية" }, ans: "ج", verified: true, exp: "كوريوليس تغير الاتجاه فقط." },
+      { id: 73, q: "أي قوة تقلل دائماً من سرعة الهواء؟", opts: { أ: "كوريوليس", ب: "الاحتكاك", ج: "PGF", د: "الضغط المرتفع" }, ans: "ب", verified: true, exp: "الاحتكاك يعاكس الحركة فيبطئها." },
+      { id: 74, q: "في شريحة «العوامل التي تؤثر على الرياح»، أي قوة وردت في الترقيم الثالث؟", opts: { أ: "الاحتكاك", ب: "القوة الطاردة المركزية (Centripetal force)", ج: "قوة تدرج الضغط", د: "قوة الانحراف" }, ans: "ب", verified: false, exp: "تحقق من ترتيب القوى في شرائح المحاضرة." },
+      { id: 75, q: "تمثل «الرياح الجيوستروفيكية» حالة مثالية لـ:", opts: { أ: "الرياح السطحية", ب: "رياح الطبقات العليا", ج: "نسيم البر", د: "الأعاصير المدارية" }, ans: "ب", verified: true, exp: "تتحقق في المستويات العليا حيث يغيب الاحتكاك." },
+      { id: 76, q: "تتناسب قوة كوريوليس طردياً مع:", opts: { أ: "سرعة الرياح", ب: "الاحتكاك", ج: "المسافة بين الخطوط", د: "ارتفاع الجبال" }, ans: "أ", verified: true, exp: "زيادة السرعة تزيد من تأثير كوريوليس." },
+      { id: 77, q: "على خريطة السطح، يشير الرمز H إلى:", opts: { أ: "رطوبة عالية", ب: "ضغط مرتفع", ج: "حرارة", د: "إعصار" }, ans: "ب", verified: true, exp: "H = High Pressure." },
+      { id: 78, q: "على خريطة السطح، يشير الرمز L إلى:", opts: { أ: "ضغط منخفض", ب: "طول جغرافي", ج: "نسيم خفيف", د: "هبوط" }, ans: "أ", verified: true, exp: "L = Low Pressure." },
+      { id: 79, q: "يتسبب التباعد السطحي في:", opts: { أ: "تصاعد الهواء وتكثف الغيوم", ب: "هبوط الهواء (Subsidence)", ج: "زيادة سرعة كوريوليس", د: "عكس الدوران" }, ans: "ب", verified: true, exp: "التباعد السطحي يرتبط بهبوط الهواء واستقراره." },
+      { id: 80, q: "أي من التالي يرتبط بـ Anticyclonic divergent clockwise flow في الشمال؟", opts: { أ: "المنخفض (Low)", ب: "المرتفع (High)", ج: "الجبهة الباردة", د: "الإعصار المداري" }, ans: "ب", verified: true, exp: "المرتفع الجوي السطحي في النصف الشمالي." },
+      { id: 81, q: "أي من التالي يرتبط بـ Cyclonic convergent counterclockwise flow في الشمال؟", opts: { أ: "المرتفع (High)", ب: "المنخفض (Low)", ج: "القوس المرتفع", د: "السكون" }, ans: "ب", verified: true, exp: "المنخفض الجوي السطحي في النصف الشمالي." },
+      { id: 82, q: "في مثال «طريق سريع به حفريات»، يمثل تراكم الهواء مثالاً على:", opts: { أ: "التباعد", ب: "التقارب", ج: "الجيوستروفيك", د: "الانحراف" }, ans: "ب", verified: true, exp: "تباطؤ الهواء وتكدسه يمثل التقارب." },
+      { id: 83, q: "يعرض الشكل «Southeast Trades (winter)» و«Westerlies (winter)» مثالاً على:", opts: { أ: "خرائط ضغط سطحي", ب: "أمثلة على وردة الرياح", ج: "أجهزة قياس", د: "طبقات الجو" }, ans: "ب", verified: true, exp: "تمثيل لتوزيع اتجاهات الرياح السائدة." },
+      { id: 84, q: "ما الذي يميز Wind Profiler عن Anemometer؟", opts: { أ: "يقيس الحرارة", ب: "يقيس الرياح على عدة مستويات رأسية", ج: "يعتمد على البوصلة فقط", د: "لا يحتاج إلى طاقة" }, ans: "ب", verified: true, exp: "يرصد الملف الرأسي للرياح." },
+      { id: 85, q: "إذا كان ΔP ثابتاً وقصرت المسافة، فإن تدرج الضغط:", opts: { أ: "يضعف", ب: "يقوى", ج: "ينعدم", د: "يتساوى مع الصفر" }, ans: "ب", verified: true, exp: "زيادة حدة التدرج تقوّي PGF." },
+      { id: 86, q: "في شريحة Sea Breeze، يتحرك النسيم من:", opts: { أ: "اليابس الدافئ نحو البحر", ب: "البحر البارد نحو اليابس الدافئ", ج: "الأعلى نحو الأسفل", د: "الشرق نحو الغرب" }, ans: "ب", verified: true, exp: "نسيم البحر يهب من البحر نحو اليابس نهاراً." },
+      { id: 87, q: "أي عبارة صحيحة عن الاحتكاك والارتفاع؟", opts: { أ: "يزداد مع الارتفاع", ب: "يقل بالابتعاد عن السطح", ج: "ثابت حتى ١٠٠ كم", د: "لا يتأثر بالتضاريس" }, ans: "ب", verified: true, exp: "يتناقص الاحتكاك بالارتفاع." },
+      { id: 88, q: "في التدفق الجيوستروفيكي، تكون محصلة القوى المؤثرة على طرد الهواء:", opts: { أ: "قصوى", ب: "صفراً (توازن)", ج: "مساوية للاحتكاك", د: "نحو المركز" }, ans: "ب", verified: true, exp: "توازن القوى يجعل المحصلة صفراً." },
+      { id: 89, q: "أي من هذه المصطلحات يعني «هبوط الهواء»؟", opts: { أ: "Convergence", ب: "Subsidence", ج: "Ridge", د: "Isobar" }, ans: "ب", verified: true, exp: "Subsidence = هبوط الهواء." },
+      { id: 90, q: "عندما تكون خطوط تساوي الضغط متقاربة جداً على خريطة الطقس، نتوقع:", opts: { أ: "رياحاً خفيفة", ب: "رياحاً قوية", ج: "سكوناً تاماً", د: "انعداماً لـ PGF" }, ans: "ب", verified: true, exp: "تدرج ضغط قوي يولّد رياحاً قوية." },
+      { id: 91, q: "في نصف الكرة الشمالي، تنحرف الرياح إلى اليمين بالنسبة لـ:", opts: { أ: "خط الاستواء", ب: "اتجاه حركتها", ج: "الشمال المغناطيسي", د: "خطوط الطول" }, ans: "ب", verified: true, exp: "الانحراف يُقاس بالنسبة لاتجاه حركة الرياح." },
+      { id: 92, q: "في شريحة Coriolis Force - Example، تدور الأرض بمعدل:", opts: { أ: "٥° في الساعة", ب: "١٥° في الساعة", ج: "٣٠° في الساعة", د: "٤٥° في الساعة" }, ans: "ب", verified: true, exp: "٣٦٠° / ٢٤ ساعة = ١٥° في الساعة." },
+      { id: 93, q: "أي من الأدوات التالية تقيس «السرعة والاتجاه معاً» بلفظ واحد في المحاضرة؟", opts: { أ: "Wind Vane", ب: "Aerovane", ج: "Wind Rose", د: "Isobar" }, ans: "ب", verified: true, exp: "Aerovane." },
+      { id: 94, q: "يعتمد تأثير الرياح السائدة على المناخ المحلي لأنها تحدد:", opts: { أ: "مصدر الكتل الهوائية القادمة", ب: "طول النهار", ج: "جاذبية القمر", د: "سمك الأوزون" }, ans: "أ", verified: true, exp: "تحدد مصدر الكتل الهوائية (بحرية أو قارية)." },
+      { id: 95, q: "في شريحة Factors that Promote Vertical Airflow، تعترض الجبال:", opts: { أ: "دوران الأرض", ب: "تدفق الهواء", ج: "الإشعاع الشمسي", د: "خطوط العرض" }, ans: "ب", verified: true, exp: "اعتراض الجبال لتدفق الهواء يولّد حركة رأسية." },
+      { id: 96, q: "أي مما يلي يصف «الرياح السطحية» في المحاضرة؟", opts: { أ: "موازية تماماً لخطوط الضغط", ب: "تعبر خطوط الضغط نحو المنخفض", ج: "لا تتأثر بالاحتكاك", د: "تنعدم عند خط الاستواء" }, ans: "ب", verified: true, exp: "تتقاطع مع خطوط الضغط بسبب الاحتكاك." },
+      { id: 97, q: "في حالة الرياح المتدرجة، تعتمد سرعة الرياح على:", opts: { أ: "مدى تقارب خطوط تساوي الضغط", ب: "لون الخريطة", ج: "اسم المحطة", د: "نوع السحب" }, ans: "أ", verified: true, exp: "تقارب الخطوط يحدد شدة PGF وبالتالي السرعة." },
+      { id: 98, q: "يشير التقارب السطحي المستمر في منطقة إلى:", opts: { أ: "هبوط الهواء وجفافه", ب: "صعود الهواء واحتمال عدم الاستقرار", ج: "انعدام الرياح", د: "ثبات الضغط" }, ans: "ب", verified: true, exp: "التقارب السطحي يرفع الهواء للأعلى." },
+      { id: 99, q: "أي عبارة صحيحة عن «HPD»؟", opts: { أ: "تعني الفروق الرأسية في الحرارة", ب: "تعني الفروق الأفقية في الضغط", ج: "هي وحدة قياس سرعة الرياح", د: "هي أداة رصد" }, ans: "ب", verified: true, exp: "Horizontal Pressure Differences." },
+      { id: 100, q: "الهدف العام من دراسة القوى المؤثرة على الرياح هو فهم:", opts: { أ: "سرعة واتجاه حركة الهواء", ب: "تركيب الصخور", ج: "المد والجزر فقط", د: "خسوف القمر" }, ans: "أ", verified: true, exp: "فهم سرعة الرياح واتجاهها." }
+    ];
+
+    const TF_QUESTIONS = [
+      { id: 1, q: "الرياح هي محاولة الطبيعة لموازنة الفروق في قيم الضغط الجوي.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 2, q: "المصدر النهائي للطاقة التي تنتج عنها الرياح هو دوران الأرض حول نفسها.", ans: false, verified: true, exp: "المصدر الأساسي هو الإشعاع الشمسي." },
+      { id: 3, q: "التسخين غير المتكافئ لسطح الأرض يولد الفروق في قيم الضغط.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 4, q: "تنتج الرياح عن الاختلافات الرأسية في ضغط الهواء فقط.", ans: false, verified: true, exp: "تنتج عن الاختلافات الأفقية (HPD)." },
+      { id: 5, q: "يتدفق الهواء دائماً من مناطق الضغط العالي إلى مناطق الضغط المنخفض بفعل PGF.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 6, q: "لو لم تدر الأرض ولم يكن هناك احتكاك، لتحركت الرياح في خط مستقيم من العالي إلى المنخفض.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 7, q: "قوة تدرج الضغط وقوة الانحراف والاحتكاك من القوى المؤثرة على الرياح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 8, q: "اختصار HPD يعني Horizontal Pressure Differences.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 9, q: "في نسيم البحر نهاراً، يكون السطح فوق اليابس أبرد من الماء.", ans: false, verified: true, exp: "اليابس يكون أدفأ من الماء نهاراً." },
+      { id: 10, q: "تكون PGF أقوى عندما تكون خطوط تساوي الضغط قريبة من بعضها.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 11, q: "التغير نفسه في الضغط عبر مسافة صغيرة يعطي قوة تدرج ضغط كبيرة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 12, q: "التغير نفسه في الضغط عبر مسافة كبيرة يعطي قوة تدرج ضغط كبيرة.", ans: false, verified: true, exp: "يعطي PGF صغيرة." },
+      { id: 13, q: "اتجاه قوة تدرج الضغط يكون موازياً لخطوط تساوي الضغط.", ans: false, verified: true, exp: "يكون عمودياً عليها." },
+      { id: 14, q: "قوة تدرج الضغط هي التي تجعل الرياح تبدأ بالحركة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 15, q: "كلما زاد انحدار المنحدر زادت سرعة الكرة المتدحرجة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 16, q: "بالنسبة لتل مخروطي، تشير PGF في اتجاه واحد فقط.", ans: false, verified: true, exp: "تشير في جميع الاتجاهات." },
+      { id: 17, q: "قوة كوريوليس والاحتكاك تجعلان الرياح الواقعية تختلف عن تنبؤ PGF وحدها.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 18, q: "تنتج قوة الانحراف عن دوران الأرض حول نفسها.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 19, q: "تسبب قوة كوريوليس انحراف الرياح إلى اليمين في نصف الكرة الشمالي.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 20, q: "تسبب قوة كوريوليس انحراف الرياح إلى اليمين في نصف الكرة الجنوبي.", ans: false, verified: true, exp: "تنحرف إلى اليسار في الجنوبي." },
+      { id: 21, q: "تؤثر قوة كوريوليس على اتجاه الرياح ولا تؤثر على سرعتها.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 22, q: "كلما كانت الرياح أضعف كانت قوة كوريوليس أكبر.", ans: false, verified: true, exp: "تزداد بزيادة سرعة الرياح." },
+      { id: 23, q: "تكون قوة كوريوليس أقوى ما يمكن عند الأقطاب.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 24, q: "توجد قوة كوريوليس بقوة قصوى عند خط الاستواء.", ans: false, verified: true, exp: "تنعدم عند خط الاستواء." },
+      { id: 25, q: "تعتمد قوة كوريوليس على خطوط العرض.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 26, q: "في الطبقات العليا لا يوجد دور لقوة الاحتكاك في حركة الرياح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 27, q: "في التدفق الجيوستروفيكي تتأثر الرياح بقوتي PGF والاحتكاك فقط.", ans: false, verified: true, exp: "تتوازن بين PGF وكوريوليس." },
+      { id: 28, q: "يكون الطرد الهوائي في توازن عندما تعمل PGF عكس اتجاه كوريوليس.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 29, q: "في الرياح الجيوستروفيكية تتحرك الرياح موازية لخطوط تساوي الضغط في مسار مستقيم.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 30, q: "الرياح المتدرجة (Gradient Wind) تتبع مسارات منحنية حول مناطق الضغط.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 31, q: "في نصف الكرة الشمالي، يكون الدوران حول المرتفعات مع عقارب الساعة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 32, q: "في نصف الكرة الشمالي، يكون الدوران حول المنخفضات مع عقارب الساعة.", ans: false, verified: true, exp: "يكون عكس عقارب الساعة." },
+      { id: 33, q: "خطوط خرائط الطبقات العليا تمثل أمتاراً فوق مستوى سطح البحر وليست ضغطاً.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 34, q: "القوس المرتفع في خرائط الطبقات العليا يسمى Ridge.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 35, q: "الانخفاض الطولي في خرائط الطبقات العليا يسمى Trough.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 36, q: "تؤثر قوة الاحتكاك على الرياح ضمن حوالي ١.٥ كم من السطح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 37, q: "اتجاه قوة الاحتكاك يكون دائماً في نفس اتجاه حركة الرياح.", ans: false, verified: true, exp: "يكون معاكساً لاتجاه الحركة." },
+      { id: 38, q: "يؤثر الاحتكاك على الهواء عند السطح أكثر من الهواء في الطبقات العليا.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 39, q: "يبطئ الاحتكاك حركة الهواء ويضعف قوة كوريوليس.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 40, q: "تجعل قوة الاحتكاك الرياح تميل نحو اتجاه قوة تدرج الضغط.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 41, q: "في طبقة الاحتكاك بنصف الكرة الشمالي، يكون المرتفع متباعداً ومع عقارب الساعة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 42, q: "في طبقة الاحتكاك بنصف الكرة الشمالي، يكون المنخفض متقارباً وعكس عقارب الساعة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 43, q: "على خرائط السطح، تعبر الرياح خطوط تساوي الضغط.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 44, q: "صافي تدفق الهواء إلى داخل منطقة يسمى تقارباً (Convergence).", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 45, q: "صافي تدفق الهواء خارج منطقة يسمى تقارباً.", ans: false, verified: true, exp: "يسمى تباعداً (Divergence)." },
+      { id: 46, q: "حركة الهواء يمكن أن تسبب اختلافات في الضغط الجوي.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 47, q: "عند انتقال الهواء من المحيط الأملس إلى الأرض الخشنة يتباطأ ويحدث تقارب.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 48, q: "عند انتقال الهواء من الأرض إلى المحيط يظهر تباعد وهبوط.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 49, q: "عند مرور الهواء فوق الجبال يضغط عمودياً مسبباً تباعداً في الطبقات العليا.", ans: true, verified: false, exp: "تحقق من المحاضرة حول تأثير الجبال." },
+      { id: 50, q: "بعد عبور الجبال، يتمدد الهواء رأسياً مسبباً تقارباً أفقياً.", ans: true, verified: false, exp: "تحقق من المحاضرة حول تأثير الجبال." },
+      { id: 51, q: "الرياح السائدة هي اتجاه الرياح الأكثر مشاهدة خلال فترة زمنية محددة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 52, q: "لا تؤثر الرياح السائدة على مناخ المنطقة.", ans: false, verified: true, exp: "تؤثر بشكل مباشر على المناخ." },
+      { id: 53, q: "دراسة الرياح السائدة مفيدة لتخطيط المدن.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 54, q: "وردة الرياح تمثل النسبة المئوية للوقت الذي تهب فيه الرياح من اتجاهات مختلفة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 55, q: "Wind Vane يقيس سرعة الرياح.", ans: false, verified: true, exp: "يقيس الاتجاه وليس السرعة." },
+      { id: 56, q: "Anemometer يقيس سرعة الرياح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 57, q: "Aerovane يقيس اتجاه وسرعة الرياح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 58, q: "Wind Profiler يقيس الملف الرأسي لسرعة واتجاه الرياح على عدة مستويات.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 59, q: "في تجربة الصاروخ على أرض غير دائرة، يذهب الصاروخ في خط مستقيم نحو الهدف.", ans: true, verified: false, exp: "تحقق من نص التجربة في المحاضرة." },
+      { id: 60, q: "تدور الأرض في مثال كوريوليس بمقدار ١٥ درجة كل ساعة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 61, q: "في نصف الكرة الجنوبي، تؤدي إضافة الاحتكاك إلى ميل الرياح نحو الضغط العالي فقط.", ans: false, verified: true, exp: "تميل نحو الضغط المنخفض." },
+      { id: 62, q: "اتجاهات الرياح في طبقة الاحتكاك متعاكسة عند مقارنة النصف الشمالي بالجنوبي.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 63, q: "كلما كانت خطوط تساوي الضغط أبعد كانت الرياح أسرع.", ans: false, verified: true, exp: "تكون أبطأ." },
+      { id: 64, q: "في خرائط الطبقات العليا، تهب الرياح موازية لخطوط تساوي الارتفاع.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 65, q: "في خرائط السطح، تتحرك الرياح بموازاة خطوط الضغط دون أي تقاطع.", ans: false, verified: true, exp: "تعبرها بسبب الاحتكاك." },
+      { id: 66, q: "التباعد في الطبقات العليا يرتبط غالباً بتقارب سطحي عند المنخفض.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 67, q: "التقارب في الطبقات العليا يرتبط غالباً بتباعد سطحي عند المرتفع.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 68, q: "قوة الانحراف لا تعتمد على سرعة الرياح مطلقاً.", ans: false, verified: true, exp: "تعتمد طردياً على سرعة الرياح." },
+      { id: 69, q: "تشبيه الكرة على المنحدر يفترض أن PGF وحدها هي المؤثرة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 70, q: "في الرياح المتدرجة، يكون الدوران حول المرتفعات في الشمال Anticyclonic.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 71, q: "في الرياح المتدرجة، يكون الدوران حول المنخفضات في الشمال Cyclonic.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 72, q: "الاحتكاك يزيد من قوة كوريوليس عبر زيادة سرعة الرياح.", ans: false, verified: true, exp: "الاحتكاك يبطئ الرياح فيضعف كوريوليس." },
+      { id: 73, q: "يمكن استخدام وردة الرياح لتمثيل بيانات شهر محدد لمحطة رصد.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 74, q: "تتساوى قوة الاحتكاك فوق المحيط وفوق الغابات الجبلية.", ans: false, verified: true, exp: "تختلف حسب خشونة السطح." },
+      { id: 75, q: "يتجه الهواء السطحي في طبقة الاحتكاك نحو الضغط المنخفض في كلا نصفي الكرة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 76, q: "في محاضرة الرياح، يُعدّ الضغط الجوي (1000 mb) أعلى من (500 mb).", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 77, q: "عند وجود تدرج ضغط قوي، تكون سرعة الرياح منخفضة.", ans: false, verified: true, exp: "تكون مرتفعة." },
+      { id: 78, q: "الجبال تعترض تدفق الهواء وتؤثر في حركته الرأسية.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 79, q: "المصطلح Calm في جدول سرعات الرياح يعني هدوءاً أو سكوناً للرياح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 80, q: "يمكن أن تتخذ الرياح المتدرجة مسارات منحنية دون وجود خلايا ضغط.", ans: false, verified: true, exp: "ترتبط بالانحناء حول خلايا الضغط." },
+      { id: 81, q: "يمثل الاحتكاك عاملاً مساعداً في حدوث التقارب عند حواف التضاريس الخشنة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 82, q: "في التدفق الجيوستروفيكي، تكون محصلة القوى غير متوازنة.", ans: false, verified: true, exp: "تكون متوازنة (محصلتها صفر)." },
+      { id: 83, q: "تُعدّ القوة الطاردة المركزية (Centripetal force) من القوى المذكورة في قائمة المحاضرة.", ans: true, verified: false, exp: "تحقق من قائمة القوى في المحاضرة." },
+      { id: 84, q: "لا تتغير زاوية انحراف الرياح السطحية عند إضافة الاحتكاك.", ans: false, verified: true, exp: "تتغير زاوية الانحراف." },
+      { id: 85, q: "في نصف الكرة الشمالي، يكون انحراف الصاروخ نحو اليمين عند النظر إلى مساره.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 86, q: "يزداد تأثير الاحتكاك كلما ارتفعنا فوق ١.٥ كم.", ans: false, verified: true, exp: "يتناقص ويصبح مهملاً." },
+      { id: 87, q: "تتشابه الرياح السطحية في النصفين الشمالي والجنوبي في اتجاه الانحراف الكوريولي.", ans: false, verified: true, exp: "متعاكسان (يمين في الشمال، يسار في الجنوب)." },
+      { id: 88, q: "خرائط السطح توضح خطوط تساوي الضغط (Isobars) وقيمها بالمليبار.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 89, q: "يرتبط المرتفع السطحي (H) عادة بهبوط الهواء.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 90, q: "يرتبط المنخفض السطحي (L) عادة بصعود الهواء.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 91, q: "تقيس أجهزة Wind Profiler الرياح عند مستوى سطح البحر فقط.", ans: false, verified: true, exp: "تقيس على عدة مستويات رأسية." },
+      { id: 92, q: "وجود اختلاف أفقي في الضغط يولد قوة تدرج الضغط.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 93, q: "في تشبيه الطريق السريع، يمثل الازدحام عند الحفريات تباعداً للهواء.", ans: false, verified: true, exp: "يمثل تقارباً للهواء." },
+      { id: 94, q: "تُعد الرياح السائدة مفيدة عند تحديد مواقع المنشآت التي يهمها اتجاه الدخان أو الروائح.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 95, q: "لا تؤثر خطوط تساوي الضغط في تحديد قوة الرياح.", ans: false, verified: true, exp: "تقاربها أو تباعدها يحدد قوة الرياح." },
+      { id: 96, q: "يعتمد اتجاه حركة الرياح الأولية على PGF.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 97, q: "تنعدم قوة كوريوليس تماماً عند خط الاستواء وفق المحاضرة.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 98, q: "في مثال (Westerlies winter)، يظهر توزيع اتجاهات الرياح بنسب مئوية.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 99, q: "يمثل رمز L على الخرائط السطحية منطقة ضغط منخفض.", ans: true, verified: true, exp: "عبارة صحيحة." },
+      { id: 100, q: "يمكن تلخيص الرياح بأنها حركة هواء ناتجة عن الفروق الأفقية في الضغط وتعديلاتها.", ans: true, verified: true, exp: "عبارة صحيحة." }
+    ];
+
+    const STORAGE_KEY = "wind_quiz_lecture12_state_v1";
+
+    const state = {
+      section: "mcq", // mcq | tf | review | quick20
+      viewMode: "focus", // focus | all
+      filter: "all", // all | unanswered | correct | wrong | flagged
+      search: "",
+      instantFeedback: true,
+      focusIndex: 0,
+      answers: {}, // key: "mcq-1" or "tf-1"
+      flagged: {}, // key: boolean
+      quick20Ids: [],
+      theme: "light",
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(state, parsed);
+        }
+      } catch (err) {
+        console.warn("Storage load failed:", err);
+      }
+      if (!Array.isArray(state.quick20Ids) || state.quick20Ids.length === 0) {
+        generateQuick20(false);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          section: state.section,
+          viewMode: state.viewMode,
+          filter: state.filter,
+          instantFeedback: state.instantFeedback,
+          answers: state.answers,
+          flagged: state.flagged,
+          quick20Ids: state.quick20Ids,
+          theme: state.theme,
+        }));
+      } catch (err) {
+        console.warn("Storage save failed:", err);
+      }
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === "dark") root.classList.add("dark");
+      else root.classList.remove("dark");
+    }
+
+    function showToast(msg, tone = "info") {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.className = "fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] px-4 py-3 rounded-2xl shadow-xl border text-sm font-bold text-center transition-all " + (
+        tone === "success"
+          ? "bg-emerald-600 text-white border-emerald-500"
+          : tone === "warn"
+          ? "bg-amber-500 text-slate-950 border-amber-400"
+          : "bg-slate-900 text-white border-slate-700"
+      );
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function getAllQuestions() {
+      const mcq = MCQ_QUESTIONS.map(q => ({ ...q, type: "mcq", key: `mcq-${q.id}` }));
+      const tf = TF_QUESTIONS.map(q => ({ ...q, type: "tf", key: `tf-${q.id}` }));
+      return [...mcq, ...tf];
+    }
+
+    function generateQuick20(notify = true) {
+      const all = getAllQuestions();
+      const shuffled = [...all].sort(() => Math.random() - 0.5);
+      state.quick20Ids = shuffled.slice(0, 20).map(q => q.key);
+      state.focusIndex = 0;
+      saveState();
+      if (notify) {
+        showToast("تم توليد اختبار سريع جديد من ٢٠ سؤالاً عشوائياً", "success");
+        render();
+      }
+    }
+
+    function getSectionQuestions() {
+      const all = getAllQuestions();
+      if (state.section === "mcq") return all.filter(q => q.type === "mcq");
+      if (state.section === "tf") return all.filter(q => q.type === "tf");
+      if (state.section === "review") {
+        return all.filter(q => {
+          const ans = state.answers[q.key];
+          return ans !== undefined && ans !== q.ans;
+        });
+      }
+      if (state.section === "quick20") {
+        const set = new Set(state.quick20Ids);
+        return all.filter(q => set.has(q.key));
+      }
+      return all;
+    }
+
+    function getFilteredQuestions() {
+      const base = getSectionQuestions();
+      const query = state.search.trim().toLowerCase();
+      return base.filter(q => {
+        const userAns = state.answers[q.key];
+        const isAnswered = userAns !== undefined;
+        const isCorrect = isAnswered && userAns === q.ans;
+        const isWrong = isAnswered && userAns !== q.ans;
+        const isFlagged = !!state.flagged[q.key];
+
+        if (state.filter === "unanswered" && isAnswered) return false;
+        if (state.filter === "correct" && !isCorrect) return false;
+        if (state.filter === "wrong" && !isWrong) return false;
+        if (state.filter === "flagged" && !isFlagged) return false;
+
+        if (query) {
+          const optText = q.opts ? Object.values(q.opts).join(" ") : "";
+          const hay = `${q.id} ${q.q} ${optText}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateStats() {
+      const all = getAllQuestions();
+      let answered = 0, correct = 0, wrong = 0, flagged = 0;
+      for (const q of all) {
+        if (state.flagged[q.key]) flagged++;
+        const u = state.answers[q.key];
+        if (u !== undefined) {
+          answered++;
+          if (u === q.ans) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById("statAnswered").textContent = `${answered} / ${all.length}`;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statFlagged").textContent = flagged;
+    }
+
+    function selectAnswer(key, value) {
+      state.answers[key] = value;
+      saveState();
+      render();
+    }
+
+    function toggleFlag(key) {
+      state.flagged[key] = !state.flagged[key];
+      saveState();
+      render();
+    }
+
+    function renderQuestionCard(q, indexInList) {
+      const userAns = state.answers[q.key];
+      const isAnswered = userAns !== undefined;
+      const isCorrect = isAnswered && userAns === q.ans;
+      const isFlagged = !!state.flagged[q.key];
+      const showFeedback = state.instantFeedback && isAnswered;
+
+      const typeBadge = q.type === "mcq"
+        ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300">اختيار من متعدد • ${q.id}</span>`
+        : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-100 dark:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300">صح وخطأ • ${q.id}</span>`;
+
+      const verifyBadge = !q.verified
+        ? `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200">تحقق من المحاضرة</span>`
+        : "";
+
+      let optionsHtml = "";
+      if (q.type === "mcq") {
+        optionsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
+        for (const [letter, text] of Object.entries(q.opts)) {
+          const isSelected = userAns === letter;
+          const isRightOption = q.ans === letter;
+          let cls = "border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-sky-400 hover:bg-sky-50/60 dark:hover:bg-sky-900/30";
+          if (showFeedback) {
+            if (isRightOption) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/30";
+            else if (isSelected) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 ring-2 ring-rose-500/30";
+          } else if (isSelected) {
+            cls = "border-sky-600 bg-sky-50 dark:bg-sky-950/50 ring-2 ring-sky-500/30";
+          }
+          optionsHtml += `
+            <button type="button" data-qkey="${q.key}" data-val="${letter}" class="opt-btn text-right p-3.5 rounded-2xl border transition flex items-center gap-3 ${cls}">
+              <span class="w-7 h-7 rounded-lg font-extrabold text-sm flex items-center justify-center shrink-0 ${isSelected ? "bg-sky-600 text-white" : "bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700"}">${letter}</span>
+              <span class="text-sm font-semibold leading-snug">${text}</span>
+            </button>
+          `;
+        }
+        optionsHtml += `</div>`;
+      } else {
+        const choices = [
+          { val: true, label: "صح (True)" },
+          { val: false, label: "خطأ (False)" },
+        ];
+        optionsHtml = `<div class="grid grid-cols-2 gap-3 mt-4">`;
+        for (const c of choices) {
+          const isSelected = userAns === c.val;
+          const isRightOption = q.ans === c.val;
+          let cls = "border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-sky-400";
+          if (showFeedback) {
+            if (isRightOption) cls = "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 ring-2 ring-emerald-500/30";
+            else if (isSelected) cls = "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200 ring-2 ring-rose-500/30";
+          } else if (isSelected) {
+            cls = "border-sky-600 bg-sky-50 dark:bg-sky-950/50 ring-2 ring-sky-500/30";
+          }
+          optionsHtml += `
+            <button type="button" data-qkey="${q.key}" data-val="${c.val}" class="tf-btn p-3.5 rounded-2xl border font-extrabold text-sm transition ${cls}">
+              ${c.label}
+            </button>
+          `;
+        }
+        optionsHtml += `</div>`;
+      }
+
+      let feedbackHtml = "";
+      if (showFeedback) {
+        const ansLabel = q.type === "mcq" ? `(${q.ans})` : (q.ans ? "صح" : "خطأ");
+        feedbackHtml = `
+          <div class="mt-4 p-3.5 rounded-2xl border text-xs sm:text-sm ${isCorrect ? "bg-emerald-50/90 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200" : "bg-rose-50/90 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200"}">
+            <div class="font-extrabold mb-1">${isCorrect ? "✅ إجابة صحيحة!" : `❌ إجابة غير صحيحة — الإجابة الصحيحة: ${ansLabel}`}</div>
+            <div class="opacity-90">${q.exp || ""}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${typeBadge}
+              ${verifyBadge}
+            </div>
+            <button type="button" data-flagkey="${q.key}" class="flag-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isFlagged ? "bg-amber-100 dark:bg-amber-900/50 border-amber-400 text-amber-800 dark:text-amber-200" : "border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"}">
+              ${isFlagged ? "⭐ معلّم" : "☆ تعليم"}
+            </button>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-3 leading-relaxed">
+            ${indexInList + 1}. ${q.q}
+          </h3>
+          ${optionsHtml}
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function render() {
+      updateStats();
+
+      // Tabs styling
+      document.querySelectorAll(".section-tab").forEach(btn => {
+        const active = btn.dataset.section === state.section;
+        btn.className = "section-tab px-4 py-2.5 rounded-xl text-sm font-bold transition border " + (
+          active
+            ? "bg-sky-600 text-white border-sky-600 shadow-sm"
+            : "bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+        );
+      });
+
+      // View mode styling
+      const focusBtn = document.getElementById("viewFocusBtn");
+      const allBtn = document.getElementById("viewAllBtn");
+      focusBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition " + (
+        state.viewMode === "focus" ? "bg-white dark:bg-slate-900 text-sky-600 shadow-sm" : "text-slate-600 dark:text-slate-400"
+      );
+      allBtn.className = "px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition " + (
+        state.viewMode === "all" ? "bg-white dark:bg-slate-900 text-sky-600 shadow-sm" : "text-slate-600 dark:text-slate-400"
+      );
+
+      // Filter buttons styling
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = "filter-btn px-3 py-2 rounded-xl text-xs font-bold border transition " + (
+          active
+            ? "bg-slate-900 dark:bg-sky-500 text-white border-slate-900 dark:border-sky-500"
+            : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+        );
+      });
+
+      // Instant feedback button
+      const instBtn = document.getElementById("toggleInstantBtn");
+      instBtn.textContent = state.instantFeedback ? "التصحيح الفوري: مفعّل" : "التصحيح الفوري: متوقف";
+      instBtn.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 " + (
+        state.instantFeedback
+          ? "bg-sky-600 text-white border-sky-600 hover:bg-sky-700"
+          : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700"
+      );
+
+      // Quick20 reshuffle button
+      document.getElementById("reshuffleQuickBtn").classList.toggle("hidden", state.section !== "quick20");
+
+      const sectionQuestions = getSectionQuestions();
+      const filtered = getFilteredQuestions();
+
+      const titles = {
+        mcq: "القسم الأول: اختيار من متعدد",
+        tf: "القسم الثاني: صح وخطأ",
+        review: "وضع مراجعة الأخطاء فقط",
+        quick20: "اختبار سريع عشوائي (٢٠ سؤالاً)",
+      };
+      const answeredInSection = sectionQuestions.filter(q => state.answers[q.key] !== undefined).length;
+      document.getElementById("setTitle").textContent = titles[state.section];
+      document.getElementById("setProgressText").textContent = `${answeredInSection} / ${sectionQuestions.length}`;
+      const pct = sectionQuestions.length ? Math.round((answeredInSection / sectionQuestions.length) * 100) : 0;
+      document.getElementById("setProgressBar").style.width = `${pct}%`;
+
+      const area = document.getElementById("questionsArea");
+      const focusNav = document.getElementById("focusNav");
+
+      if (filtered.length === 0) {
+        area.innerHTML = `
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2">
+            <div class="text-3xl">🌬️</div>
+            <div class="font-extrabold text-lg">لا توجد أسئلة مطابقة للفلتر أو البحث الحالي</div>
+            <p class="text-sm text-slate-500 dark:text-slate-400">جرّب تغيير الفلتر إلى «الكل» أو مسح عبارة البحث.</p>
+          </div>
+        `;
+        focusNav.classList.add("hidden");
+      } else if (state.viewMode === "focus") {
+        if (state.focusIndex >= filtered.length) state.focusIndex = 0;
+        const q = filtered[state.focusIndex];
+        area.innerHTML = renderQuestionCard(q, state.focusIndex);
+        focusNav.classList.remove("hidden");
+        document.getElementById("focusCounter").textContent = `${state.focusIndex + 1} من ${filtered.length}`;
+        document.getElementById("prevBtn").disabled = state.focusIndex === 0;
+        document.getElementById("nextBtn").disabled = state.focusIndex >= filtered.length - 1;
+      } else {
+        area.innerHTML = filtered.map((q, idx) => renderQuestionCard(q, idx)).join("");
+        focusNav.classList.add("hidden");
+      }
+
+      // Render Question Grid
+      const grid = document.getElementById("questionGrid");
+      document.getElementById("gridCountBadge").textContent = filtered.length;
+      grid.innerHTML = filtered.map((q, idx) => {
+        const u = state.answers[q.key];
+        const isFlagged = !!state.flagged[q.key];
+        let cls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+        if (u !== undefined) {
+          if (state.instantFeedback) {
+            cls = u === q.ans
+              ? "bg-emerald-500 text-white border-emerald-600"
+              : "bg-rose-500 text-white border-rose-600";
+          } else {
+            cls = "bg-sky-500 text-white border-sky-600";
+          }
+        }
+        if (state.viewMode === "focus" && idx === state.focusIndex) {
+          cls += " ring-2 ring-sky-400 ring-offset-1 dark:ring-offset-slate-900";
+        }
+        return `
+          <button type="button" data-grididx="${idx}" class="grid-jump relative h-9 rounded-lg border text-xs font-extrabold transition ${cls}">
+            ${q.id}
+            ${isFlagged ? `<span class="absolute -top-1 -left-1 text-[10px]">⭐</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      // Bind answer buttons
+      area.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectAnswer(btn.dataset.qkey, btn.dataset.val));
+      });
+      area.querySelectorAll(".tf-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectAnswer(btn.dataset.qkey, btn.dataset.val === "true"));
+      });
+      area.querySelectorAll(".flag-btn").forEach(btn => {
+        btn.addEventListener("click", () => toggleFlag(btn.dataset.flagkey));
+      });
+
+      // Bind grid jump buttons
+      grid.querySelectorAll(".grid-jump").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.grididx);
+          if (state.viewMode === "focus") {
+            state.focusIndex = idx;
+            render();
+          } else {
+            const cards = area.querySelectorAll("article");
+            if (cards[idx]) cards[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+    }
+
+    function openSummaryModal() {
+      const calc = (list) => {
+        let total = list.length, answered = 0, correct = 0;
+        for (const q of list) {
+          const u = state.answers[q.key];
+          if (u !== undefined) {
+            answered++;
+            if (u === q.ans) correct++;
+          }
+        }
+        return { total, answered, correct };
+      };
+      const mcqStats = calc(MCQ_QUESTIONS.map(q => ({ ...q, key: `mcq-${q.id}` })));
+      const tfStats = calc(TF_QUESTIONS.map(q => ({ ...q, key: `tf-${q.id}` })));
+      const totalAnswered = mcqStats.answered + tfStats.answered;
+      const totalCorrect = mcqStats.correct + tfStats.correct;
+      const pct = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      const statusMsg = pct >= 70
+        ? "🎉 ممتاز! أداؤك قوي ومتقن لمفاهيم الرياح."
+        : "📘 تحتاج إلى مراجعة إضافية — استخدم وضع مراجعة الأخطاء لتثبيت المفاهيم.";
+
+      document.getElementById("summaryContent").innerHTML = `
+        <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-center">
+          <div class="text-4xl font-extrabold text-sky-600 dark:text-sky-400">${pct}%</div>
+          <div class="text-sm font-bold mt-1">${totalCorrect} صحيح من أصل ${totalAnswered} محلول</div>
+          <div class="text-xs mt-2 font-semibold">${statusMsg}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">اختيار من متعدد</div>
+            <div class="text-lg font-extrabold mt-1">${mcqStats.correct} / ${mcqStats.answered}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="text-xs text-slate-500">صح وخطأ</div>
+            <div class="text-lg font-extrabold mt-1">${tfStats.correct} / ${tfStats.answered}</div>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById("summaryModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".section-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.section = btn.dataset.section;
+        state.focusIndex = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("viewFocusBtn").addEventListener("click", () => {
+      state.viewMode = "focus";
+      saveState();
+      render();
+    });
+
+    document.getElementById("viewAllBtn").addEventListener("click", () => {
+      state.viewMode = "all";
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.focusIndex = 0;
+        saveState();
+        render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      state.focusIndex = 0;
+      render();
+    });
+
+    document.getElementById("toggleInstantBtn").addEventListener("click", () => {
+      state.instantFeedback = !state.instantFeedback;
+      saveState();
+      render();
+    });
+
+    document.getElementById("reshuffleQuickBtn").addEventListener("click", () => generateQuick20(true));
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.focusIndex > 0) {
+        state.focusIndex--;
+        render();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const len = getFilteredQuestions().length;
+      if (state.focusIndex < len - 1) {
+        state.focusIndex++;
+        render();
+      }
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById("summaryModalBtn").addEventListener("click", openSummaryModal);
+    document.getElementById("closeSummaryBtn").addEventListener("click", () => {
+      document.getElementById("summaryModal").classList.add("hidden");
+      document.getElementById("summaryModal").classList.remove("flex");
+    });
+    document.getElementById("closeSummaryBtn2").addEventListener("click", () => {
+      document.getElementById("summaryModal").classList.add("hidden");
+      document.getElementById("summaryModal").classList.remove("flex");
+    });
+    document.getElementById("reviewWrongFromModalBtn").addEventListener("click", () => {
+      document.getElementById("summaryModal").classList.add("hidden");
+      document.getElementById("summaryModal").classList.remove("flex");
+      state.section = "review";
+      state.focusIndex = 0;
+      saveState();
+      render();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        answers: state.answers,
+        flagged: state.flagged,
+      };
+      document.getElementById("exportTextarea").value = JSON.stringify(payload, null, 2);
+      const m = document.getElementById("exportModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    });
+
+    document.getElementById("copyExportBtn").addEventListener("click", () => {
+      const ta = document.getElementById("exportTextarea");
+      ta.select();
+      document.execCommand("copy");
+      showToast("تم نسخ بيانات التقدم إلى الحافظة", "success");
+    });
+
+    ["closeExportBtn", "closeExportBtn2"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("exportModal").classList.add("hidden");
+        document.getElementById("exportModal").classList.remove("flex");
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.flagged = {};
+      state.focusIndex = 0;
+      saveState();
+      render();
+      showToast("تمت إعادة ضبط جميع الإجابات والعلامات", "warn");
+    });
+
+    // Init
+    loadState();
+    render();
+  </script>
+</body>
+</html>
